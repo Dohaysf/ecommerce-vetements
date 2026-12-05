@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { withRetry } from "@/lib/retry";
 import { STATUS_LABELS, STATUS_STYLES } from "@/lib/orderStatus";
 import OrderStatusSelect from "@/app/admin/components/OrderStatusSelect";
-
+export const dynamic = "force-dynamic";
 export default async function AdminOrderDetailPage({
   params,
 }: {

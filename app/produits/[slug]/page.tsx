@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Playfair_Display, Poppins } from "next/font/google";
 import VariantSelector from "./variant-selector";
 import CartIcon from "@/app/components/CartIcon";
+export const dynamic = "force-dynamic";
 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-display" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-body" });

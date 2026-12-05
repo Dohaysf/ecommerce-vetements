@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { withRetry } from "@/lib/retry";
 import ProductForm from "@/app/admin/components/ProductForm";
-
+export const dynamic = "force-dynamic";
 export default async function EditProductPage({
   params,
 }: {
