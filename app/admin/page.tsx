@@ -5,8 +5,6 @@ import { STATUS_LABELS, STATUS_STYLES } from "@/lib/orderStatus";
 import Link from "next/link";
 export const dynamic = "force-dynamic";
 
-export const dynamic = "force-dynamic";
-
 const REVENUE_STATUSES = [
   "PAID",
   "PROCESSING",
