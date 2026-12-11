@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   const session = await getClientSession();
   if (!session) {
     return NextResponse.json(
-      { error: "Connecte-toi pour commander" },
+      { error: "Connectez-vous pour commander" },
       { status: 401 }
     );
   }
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { items, shipping } = parsed.data;
+  const { items, shipping, paymentMethod } = parsed.data;
 
   // Regroupe les doublons éventuels d'une même variante
   const quantities = new Map<string, number>();
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
           select: { id: true },
         });
         if (!user) {
-          throw new CheckoutError("Session expirée, reconnecte-toi", 401);
+          throw new CheckoutError("Session expirée, reconnectez-vous", 401);
         }
 
         // Les prix viennent de la base, jamais du navigateur
@@ -60,7 +60,7 @@ export async function POST(request: Request) {
 
         if (variants.length !== quantities.size) {
           throw new CheckoutError(
-            "Un article de ton panier n'est plus disponible",
+            "Un article de votre panier n'est plus disponible",
             409
           );
         }
@@ -71,7 +71,7 @@ export async function POST(request: Request) {
         for (const variant of variants) {
           const quantity = quantities.get(variant.id)!;
 
-          // Retire le stock seulement s'il y en a assez (opération atomique)
+          // Réserve le stock seulement s'il y en a assez (opération atomique)
           const updated = await tx.productVariant.updateMany({
             where: { id: variant.id, stock: { gte: quantity } },
             data: { stock: { decrement: quantity } },
@@ -93,9 +93,11 @@ export async function POST(request: Request) {
           data: {
             userId: user.id,
             total: totalCents / 100,
+            paymentMethod,
             shippingAddress: shipping.address,
             shippingZip: shipping.zip,
             shippingCity: shipping.city,
+            shippingPhone: shipping.phone,
             items: { create: lines },
           },
           select: { id: true },
@@ -109,8 +111,13 @@ export async function POST(request: Request) {
     if (err instanceof CheckoutError) {
       return NextResponse.json({ error: err.message }, { status: err.status });
     }
+    // Ce message apparaît dans l'onglet Logs de Vercel
+    console.error(
+      "[checkout] erreur serveur :",
+      err instanceof Error ? err.message : err
+    );
     return NextResponse.json(
-      { error: "Impossible d'enregistrer la commande, réessaie" },
+      { error: "Impossible d'enregistrer la commande, réessayez" },
       { status: 500 }
     );
   }

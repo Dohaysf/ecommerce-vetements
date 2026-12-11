@@ -8,19 +8,21 @@ export default async function CheckoutPage() {
   if (!session) redirect("/connexion?redirect=/checkout");
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#F6D5D0] via-[#FBE6DF] to-[#FFF8F3] px-6 py-12 text-[#3A2A2E] sm:px-12">
-      <Link
-        href="/panier"
-        className="text-xs uppercase tracking-[0.3em] text-[#A08A8E] hover:text-[#C9566F]"
-      >
-        ← Retour au panier
-      </Link>
+    <main className="min-h-screen bg-[#F7F1E8] px-6 py-12 text-[#2A1B20] sm:px-12">
+      <div className="mx-auto max-w-6xl">
+        <Link
+          href="/panier"
+          className="text-sm text-[#6B5A5C] hover:text-[#5A1E2E]"
+        >
+          ← Retour au panier
+        </Link>
 
-      <h1 className="mb-10 mt-6 font-serif text-4xl italic text-[#5E2536]">
-        Finaliser ma commande
-      </h1>
+        <h1 className="mb-10 mt-6 font-[family-name:var(--font-display)] text-4xl italic text-[#5A1E2E] sm:text-5xl">
+          Finaliser ma commande
+        </h1>
 
-      <CheckoutForm />
+        <CheckoutForm />
+      </div>
     </main>
   );
 }

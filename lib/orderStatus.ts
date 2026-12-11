@@ -10,7 +10,7 @@ export const ORDER_STATUSES = [
 export type OrderStatusValue = (typeof ORDER_STATUSES)[number];
 
 export const STATUS_LABELS: Record<OrderStatusValue, string> = {
-  PENDING: "En attente",
+  PENDING: "À confirmer",
   PAID: "Payée",
   PROCESSING: "En préparation",
   SHIPPED: "Expédiée",
@@ -25,4 +25,9 @@ export const STATUS_STYLES: Record<OrderStatusValue, string> = {
   SHIPPED: "bg-[#E6DDF3] text-[#5B4690]",
   DELIVERED: "bg-[#C9E4CF] text-[#256B3A]",
   CANCELLED: "bg-[#F3D9D9] text-[#9B3B3B]",
+};
+
+export const PAYMENT_LABELS: Record<"COD" | "ONLINE", string> = {
+  COD: "Paiement à la livraison",
+  ONLINE: "Paiement en ligne",
 };

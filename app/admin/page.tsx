@@ -5,13 +5,6 @@ import { STATUS_LABELS, STATUS_STYLES } from "@/lib/orderStatus";
 import Link from "next/link";
 export const dynamic = "force-dynamic";
 
-const REVENUE_STATUSES = [
-  "PAID",
-  "PROCESSING",
-  "SHIPPED",
-  "DELIVERED",
-] as const;
-
 type IconName =
   | "package"
   | "bag"
@@ -734,13 +727,15 @@ export default async function AdminDashboard() {
 
     withRetry(() =>
       prisma.order.aggregate({
-        _sum: {
-          total: true,
-        },
+        _sum: { total: true },
         where: {
-          status: {
-            in: [...REVENUE_STATUSES],
-          },
+          OR: [
+            { paymentMethod: "COD", status: "DELIVERED" },
+            {
+              paymentMethod: "ONLINE",
+              status: { in: ["PAID", "PROCESSING", "SHIPPED", "DELIVERED"] },
+            },
+          ],
         },
       })
     ),
@@ -776,9 +771,13 @@ export default async function AdminDashboard() {
           createdAt: {
             gte: start30Days,
           },
-          status: {
-            in: [...REVENUE_STATUSES],
-          },
+          OR: [
+            { paymentMethod: "COD", status: "DELIVERED" },
+            {
+              paymentMethod: "ONLINE",
+              status: { in: ["PAID", "PROCESSING", "SHIPPED", "DELIVERED"] },
+            },
+          ],
         },
         select: {
           total: true,
@@ -797,9 +796,13 @@ export default async function AdminDashboard() {
             gte: startPrevious30,
             lt: start30Days,
           },
-          status: {
-            in: [...REVENUE_STATUSES],
-          },
+          OR: [
+            { paymentMethod: "COD", status: "DELIVERED" },
+            {
+              paymentMethod: "ONLINE",
+              status: { in: ["PAID", "PROCESSING", "SHIPPED", "DELIVERED"] },
+            },
+          ],
         },
       })
     ),
@@ -1180,7 +1183,7 @@ export default async function AdminDashboard() {
             <StatCard
               label="Chiffre d'affaires"
               value={money(totalRevenue)}
-              description="Commandes payées et suivantes"
+              description="Montants encaissés"
               icon="coins"
               color="#913E52"
               background="linear-gradient(135deg,#FFF8F7,#F8E8EA)"

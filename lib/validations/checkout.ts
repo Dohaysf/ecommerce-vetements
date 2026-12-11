@@ -8,15 +8,22 @@ export const checkoutSchema = z.object({
         quantity: z.coerce.number().int().min(1).max(20),
       })
     )
-    .min(1, "Ton panier est vide")
+    .min(1, "Votre panier est vide")
     .max(50),
   shipping: z.object({
     address: z.string().trim().min(5, "Adresse trop courte").max(200),
+    city: z.string().trim().min(2, "Ville requise").max(100),
     zip: z
       .string()
       .trim()
-      .min(4, "Code postal invalide")
-      .max(10, "Code postal invalide"),
-    city: z.string().trim().min(2, "Ville requise").max(100),
+      .max(10, "Code postal invalide")
+      .optional()
+      .default(""),
+    phone: z
+      .string()
+      .trim()
+      .transform((v) => v.replace(/[\s.\-()]/g, ""))
+      .refine((v) => /^\+?\d{8,15}$/.test(v), "Numéro de téléphone invalide"),
   }),
+  paymentMethod: z.literal("COD"),
 });
