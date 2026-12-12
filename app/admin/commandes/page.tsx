@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { withRetry } from "@/lib/retry";
+import { formatPrice } from "@/lib/currency";
 import {
   ORDER_STATUSES,
   STATUS_LABELS,
@@ -91,7 +92,7 @@ export default async function AdminOrdersPage({
                     <p className="text-xs text-[#B0A29B]">{order.user.email}</p>
                   </td>
                   <td className="p-4">{order._count.items}</td>
-                  <td className="p-4">{Number(order.total).toFixed(2)} €</td>
+                  <td className="p-4">{formatPrice(order.total)}</td>
                   <td className="p-4">
                     <span
                       className={`rounded-full px-3 py-1 text-xs ${STATUS_STYLES[order.status]}`}

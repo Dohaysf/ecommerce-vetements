@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { withRetry } from "@/lib/retry";
 import { getClientSession } from "@/lib/clientSession";
 import { STATUS_LABELS, STATUS_STYLES } from "@/lib/orderStatus";
-
+import { formatPrice } from "@/lib/currency";
 export default async function MyOrdersPage() {
   const session = await getClientSession();
   if (!session) redirect("/connexion?redirect=/mes-commandes");
@@ -75,7 +75,7 @@ export default async function MyOrdersPage() {
                       {STATUS_LABELS[order.status]}
                     </span>
                     <span className="font-serif text-lg text-[#B8445E]">
-                      {Number(order.total).toFixed(2)} €
+                      {formatPrice(order.total)}
                     </span>
                   </div>
                 </div>

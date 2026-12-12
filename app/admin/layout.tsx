@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import LogoutButton from "@/app/admin/components/LogoutButton";
-
+import { formatPrice } from "@/lib/currency";
 const navigation = [
   {
     href: "/admin",
@@ -46,7 +46,7 @@ function BrandSeal() {
     <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D8BE82]/80 bg-[#5A1E2E] shadow-[0_5px_14px_rgba(90,30,46,0.18)]">
       <div className="absolute inset-[4px] rounded-full border border-[#D8BE82]/55" />
       <span className="relative font-[family-name:var(--font-display)] text-[15px] italic text-[#F7F1E8]">
-        D&amp;É
+        MD
       </span>
     </div>
   );
@@ -82,7 +82,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
               <BrandSeal />
               <span className="min-w-0">
                 <span className="block font-[family-name:var(--font-display)] text-[21px] italic leading-none text-[#5A1E2E]">
-                  Douceur &amp; Élégance
+                  Maison Doha
                 </span>
                 <span className="mt-1.5 block text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9A806B]">
                   Espace administration
@@ -159,7 +159,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           </div>
           <footer className="relative z-10 mx-auto mt-12 flex max-w-[1450px] flex-col items-center justify-between gap-2 border-t border-[#E7DED2] pt-5 text-center sm:flex-row sm:text-left">
             <p className="font-[family-name:var(--font-display)] text-[15px] italic text-[#7A2D40]">
-              Douceur &amp; Élégance
+              Maison Doha
             </p>
             <p className="text-[9px] uppercase tracking-[0.16em] text-[#9A8A7D]">
               Espace administration · Avec soin et élégance

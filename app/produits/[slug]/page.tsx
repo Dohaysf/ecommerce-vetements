@@ -6,6 +6,7 @@ import { Playfair_Display, Poppins } from "next/font/google";
 import VariantSelector from "./variant-selector";
 import CartIcon from "@/app/components/CartIcon";
 export const dynamic = "force-dynamic";
+import { formatPrice } from "@/lib/currency";
 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-display" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-body" });
@@ -60,7 +61,7 @@ export default async function ProductPage({
             {product.name}
           </h1>
           <p className="mt-5 font-[family-name:var(--font-display)] text-2xl text-[#C4877E]">
-            {Number(product.price).toFixed(2)} €
+            {formatPrice(product.price)}
           </p>
 
           <p className="mt-8 max-w-md text-sm leading-relaxed text-[#7A6B65]">

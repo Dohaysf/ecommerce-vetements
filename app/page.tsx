@@ -6,6 +6,8 @@ import type { ReactNode } from "react";
 import { Cormorant_Garamond, Jost, La_Belle_Aurore } from "next/font/google";
 import CartIcon from "@/app/components/CartIcon";
 import WelcomeIntro from "@/app/components/WelcomeIntro";
+import { formatPrice } from "@/lib/currency";
+import { FREE_SHIPPING_FROM } from "@/lib/shop";
 
 const display = Cormorant_Garamond({
   subsets: ["latin"],
@@ -35,7 +37,8 @@ const SIZE_ORDER = ["XS", "S", "M", "L", "XL", "XXL"];
 const NEW_DAYS = 45;
 
 const PERKS = [
-  { icon: "truck", title: "Livraison offerte", text: "dès 60 € d’achat" },
+
+    { icon: "truck", title: "Livraison offerte", text: `dès ${formatPrice(FREE_SHIPPING_FROM)} d’achat` },
   { icon: "return", title: "Retours simples", text: "sous 30 jours" },
   { icon: "lock", title: "Paiement sécurisé", text: "vos données protégées" },
   { icon: "gift", title: "Emballage soigné", text: "prêt à offrir" },
@@ -74,7 +77,7 @@ const REVIEWS = [
 const FAQ = [
   {
     q: "Quels sont les délais de livraison ?",
-    a: "La livraison est offerte dès 60 € d’achat. Chaque commande est préparée avec soin et expédiée sous 2 à 3 jours ouvrés.",
+       a: `La livraison est offerte dès ${formatPrice(FREE_SHIPPING_FROM)} d’achat. Chaque commande est préparée avec soin et expédiée sous 2 à 3 jours ouvrés.`,
   },
   {
     q: "Puis-je retourner un article ?",
@@ -164,8 +167,7 @@ html { scroll-behavior: smooth; }
 }
 `;
 
-const euro = (value: unknown) =>
-  `${Number(value).toFixed(2).replace(".", ",")}\u00a0€`;
+const euro = formatPrice;
 
 function sizeLabel(sizes: string[]) {
   if (sizes.length === 0) return "";
@@ -286,7 +288,7 @@ export default async function Home({
             <Seal className="h-12 w-12" />
             <span className="leading-none">
               <span className={`${DISPLAY} block text-[1.7rem] italic`}>
-                Douceur &amp; Élégance
+                Maison Doha
               </span>
               <span className="mt-1 block text-[10px] uppercase tracking-[0.35em] text-[#8F6F32]">
                 Prêt-à-porter
@@ -612,7 +614,7 @@ export default async function Home({
           <div>
             <h2 className={H2}>Une mode qui prend son temps</h2>
             <p className="mt-7 max-w-lg text-[#6B5A5C]">
-              Douceur &amp; Élégance est née d&apos;une envie simple : des
+              Maison Doha est née d&apos;une envie simple : des
               vêtements qui se portent longtemps et qui font du bien. Chaque
               pièce est choisie pour sa matière, son tombé et la façon dont
               elle vieillit.
@@ -638,7 +640,7 @@ export default async function Home({
             </ul>
 
             <p className={`${HAND} mt-10 text-3xl text-[#7A2D40]`}>
-              Douceur &amp; Élégance
+              Maison Doha
             </p>
           </div>
         </div>
@@ -764,7 +766,7 @@ export default async function Home({
             <div className="flex items-center gap-3">
               <Seal className="h-14 w-14" />
               <p className={`${DISPLAY} text-2xl italic leading-none`}>
-                Douceur &amp; Élégance
+                Maison Doha
               </p>
             </div>
             <p className="mt-5 max-w-xs text-[#C9B7B0]">
@@ -791,7 +793,7 @@ export default async function Home({
         </div>
 
         <p className="mx-auto mt-14 max-w-6xl border-t border-[#5A2B38] pt-6 text-sm text-[#A8938F]">
-          © {new Date().getFullYear()} Douceur &amp; Élégance
+          © {new Date().getFullYear()} Maison Doha
         </p>
       </footer>
     </main>
@@ -985,7 +987,7 @@ function Seal({ className }: { className?: string }) {
           fontStyle: "italic",
         }}
       >
-        D&amp;É
+        MD
       </text>
     </svg>
   );

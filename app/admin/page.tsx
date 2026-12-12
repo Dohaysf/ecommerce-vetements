@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { withRetry } from "@/lib/retry";
 import { STATUS_LABELS, STATUS_STYLES } from "@/lib/orderStatus";
 import Link from "next/link";
+import { formatPrice } from "@/lib/currency";
 export const dynamic = "force-dynamic";
 
 type IconName =
@@ -18,13 +19,7 @@ type IconName =
   | "clock"
   | "external"
   | "check";
-
-const money = (value: number) =>
-  value.toLocaleString("fr-FR", {
-    style: "currency",
-    currency: "EUR",
-    maximumFractionDigits: 2,
-  });
+const money = (value: number) => formatPrice(value);
 
 const formatNumber = (value: number) =>
   value.toLocaleString("fr-FR");
@@ -1024,7 +1019,7 @@ export default async function AdminDashboard() {
               <span className="h-px w-8 bg-[#C4A17C]" />
 
               <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#7A2D40]">
-                Douceur & Élégance
+                Maison Doha
               </p>
             </div>
 
@@ -1121,11 +1116,11 @@ export default async function AdminDashboard() {
 
               <div className="relative mt-3 text-center">
                 <p className="font-[family-name:var(--font-display)] text-[46px] italic text-[#5A1E2E]">
-                  D&E
+                  MD
                 </p>
 
                 <span className="block text-[8px] uppercase tracking-[0.22em] text-[#6B5A5C]">
-                  Douceur & Élégance
+                  Maison Doha
                 </span>
 
                 <span className="mt-3 block text-2xl text-[#B8975A]">
@@ -1519,7 +1514,7 @@ export default async function AdminDashboard() {
           <div className="relative flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
             <div>
               <span className="text-[9px] uppercase tracking-[0.3em] text-[#EBC9AC]">
-                Douceur & Élégance
+                Maison Doha
               </span>
 
               <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl italic leading-tight sm:text-3xl">
@@ -1553,7 +1548,7 @@ export default async function AdminDashboard() {
         <footer className="flex flex-col justify-between gap-3 border-t border-[#E3D3B4] pb-3 pt-5 sm:flex-row sm:items-center">
           <div>
             <p className="font-[family-name:var(--font-display)] text-2xl italic text-[#5A1E2E]">
-              Douceur & Élégance
+              Maison Doha
             </p>
 
             <p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-[#81766D]">

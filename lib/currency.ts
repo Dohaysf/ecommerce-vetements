@@ -1,11 +1,19 @@
-// Devise affichée pour les montants. Mets "MAD" pour des prix en dirhams.
-export const CURRENCY = "EUR";
+// Devise de la boutique : dirham marocain.
+export const CURRENCY_CODE = "MAD";
 
-const formatter = new Intl.NumberFormat("fr-FR", {
-  style: "currency",
-  currency: CURRENCY,
+// Texte affiché après le montant. Mets "DH" si tu préfères ("250 DH").
+const SUFFIX = "MAD";
+
+const whole = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+const decimal = new Intl.NumberFormat("fr-FR", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
 });
 
 export function formatPrice(value: unknown) {
-  return formatter.format(Number(value));
+  const amount = Number(value);
+  const text = Number.isInteger(amount)
+    ? whole.format(amount)
+    : decimal.format(amount);
+  return `${text}\u00a0${SUFFIX}`;
 }

@@ -2,6 +2,7 @@
 import { prisma } from "@/lib/prisma";
 import { withRetry } from "@/lib/retry";
 import Link from "next/link";
+import { formatPrice } from "@/lib/currency";
 
 export const dynamic = "force-dynamic";
 
@@ -185,11 +186,7 @@ export default async function AdminProductsPage() {
                       </td>
 
                       <td className="px-6 py-5 font-medium text-[#2A1B20]">
-                        {Number(product.price).toLocaleString("fr-FR", {
-                          minimumFractionDigits: 2,
-                          maximumFractionDigits: 2,
-                        })}{" "}
-                        €
+                        {formatPrice(product.price)}
                       </td>
 
                       <td className="px-6 py-5">
@@ -238,7 +235,7 @@ export default async function AdminProductsPage() {
 
         <div className="border-t border-[#E8DED2] px-5 py-4 sm:px-6">
           <p className="text-xs text-[#A2948C]">
-            Douceur &amp; Élégance · Gestion du catalogue
+            Maison Doha · Gestion du catalogue
           </p>
         </div>
       </section>

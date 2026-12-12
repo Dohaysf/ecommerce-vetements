@@ -131,7 +131,7 @@ export default function WelcomeIntro() {
                       fontStyle: "italic",
                     }}
                   >
-                    D&amp;É
+                    MD
                   </text>
                 </svg>
               </div>
@@ -142,7 +142,7 @@ export default function WelcomeIntro() {
             aria-hidden="true"
             className="rv-intro-brand mt-9 font-[family-name:var(--font-display)] text-[2.1rem] italic leading-none text-[#F1E7D6]"
           >
-            Douceur &amp; Élégance
+            Maison Doha
           </p>
           <p
             aria-hidden="true"

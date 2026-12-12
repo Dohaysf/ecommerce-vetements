@@ -53,7 +53,7 @@ export default async function AdminOrderDetailPage({
     order.status !== "CANCELLED";
 
   const message =
-    `Bonjour ${order.user.name}, c’est Douceur & Élégance. ` +
+    `Bonjour ${order.user.name}, c’est Maison Doha. ` +
     `Nous avons bien reçu votre commande n° ${ref} d’un montant de ${formatPrice(order.total)}, ` +
     `à régler à la livraison. Pouvez-vous nous confirmer votre adresse : ` +
     `${order.shippingAddress}, ${order.shippingCity} ? Merci !`;

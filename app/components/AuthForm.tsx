@@ -73,7 +73,7 @@ export default function AuthForm({ mode, redirectTo }: Props) {
             {isRegister ? "Créer un compte" : "Connexion"}
           </p>
           <p className="mt-2 text-center text-xs uppercase tracking-widest text-[#C9566F]">
-            Douceur &amp; Élégance
+            Maison Doha
           </p>
 
           <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">

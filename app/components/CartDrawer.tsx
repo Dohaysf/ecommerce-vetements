@@ -5,9 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useCartStore } from "@/app/store/cartStore";
+import { formatPrice } from "@/lib/currency";
+
 
 const DISPLAY = "font-[family-name:var(--font-display)]";
-const euro = (value: number) => `${value.toFixed(2).replace(".", ",")}\u00a0€`;
+const euro = formatPrice;
 
 export default function CartDrawer() {
   const pathname = usePathname();

@@ -23,13 +23,13 @@ const INTRO_SCRIPT = `(function(){var d=document.documentElement;try{var seen=se
 
 export const metadata: Metadata = {
   title: {
-    default: "Douceur & Élégance | Prêt-à-porter féminin",
-    template: "%s | Douceur & Élégance",
+    default: "Maison Doha | Prêt-à-porter féminin",
+    template: "%s | Maison Doha",
   },
   description:
-    "Robes, jupes et blouses en matières naturelles, en petites séries. Livraison offerte dès 60 €.",
+    "Robes, jupes et blouses en matières naturelles, en petites séries.",
   openGraph: {
-    title: "Douceur & Élégance",
+    title: "Maison Doha",
     description:
       "Robes, jupes et blouses en matières naturelles, en petites séries.",
     locale: "fr_FR",
